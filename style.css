@@ -1,0 +1,135 @@
+/* ═══ 梗厂 · 表情包制造机 —— 泡泡糖波普风 ═══ */
+:root {
+  --bubble: #ffd41e;     /* 亮黄 */
+  --pink: #ff5c8a;       /* 粉 */
+  --blue: #2d7ff9;
+  --ink: #17140f;
+  --cream: #fff6dd;
+  --mono: "Consolas", "Courier New", monospace;
+  --sans: "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bubble);
+  background-image: radial-gradient(rgba(23,20,15,.08) 2px, transparent 2.5px);
+  background-size: 26px 26px;
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 100vh;
+  padding-bottom: 62px;
+}
+
+/* ── 门头 ── */
+.pop-head { display: flex; align-items: center; gap: 20px; padding: 30px 5% 22px; }
+.burst {
+  width: 86px; height: 86px; background: var(--pink);
+  clip-path: polygon(50% 0, 61% 18%, 82% 8%, 79% 30%, 100% 39%, 85% 52%, 100% 68%, 77% 70%, 79% 92%, 58% 82%, 50% 100%, 42% 82%, 21% 92%, 23% 70%, 0 68%, 15% 52%, 0 39%, 21% 30%, 18% 8%, 39% 18%);
+  display: flex; align-items: center; justify-content: center;
+  transform: rotate(-6deg);
+}
+.burst span { color: #fff; font-size: 34px; font-weight: 900; transform: rotate(6deg); }
+.title-blk { flex: 1; }
+.title-blk h1 {
+  font-size: clamp(36px, 5.4vw, 56px); font-weight: 900; letter-spacing: 8px;
+  -webkit-text-stroke: 2.5px var(--ink);
+  color: var(--cream);
+  text-shadow: 4px 4px 0 var(--ink);
+}
+.title-blk p { margin-top: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: #6b5510; }
+.badge {
+  background: var(--ink); color: var(--bubble);
+  padding: 10px 20px; text-align: center;
+  border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--pink);
+  transform: rotate(3deg);
+}
+.badge b { display: block; font-size: 26px; font-weight: 900; }
+.badge i { font-style: normal; font-size: 11px; letter-spacing: 3px; }
+
+/* ── 布局 ── */
+.factory { padding: 0 5%; display: grid; grid-template-columns: 1fr 380px; gap: 22px; align-items: start; }
+@media (max-width: 980px) { .factory { grid-template-columns: 1fr; } }
+
+.stage-card, .side-card {
+  background: var(--cream); border: 4px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--pink); padding: 20px;
+}
+.side-card { box-shadow: 10px 10px 0 var(--blue); }
+h2 { font-size: 16px; font-weight: 900; letter-spacing: 4px; margin-bottom: 14px; }
+h2::before { content: "★ "; color: var(--pink); }
+
+.dropzone {
+  border: 3px dashed var(--pink); color: #a3486a;
+  padding: 18px; text-align: center; letter-spacing: 2px; cursor: pointer;
+  font-size: 14px; margin-bottom: 14px; background: rgba(255,92,138,.06);
+}
+.dropzone.hot { background: rgba(255,92,138,.2); color: var(--ink); }
+
+.sheet-wrap { position: relative; }
+#mzCanvas {
+  width: 100%; display: block; background: #fff;
+  border: 3px solid var(--ink); cursor: crosshair; touch-action: none;
+}
+.drag-hint {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,92,138,.75); color: #fff; font-weight: 900; letter-spacing: 6px; font-size: 20px;
+  pointer-events: none;
+}
+
+.quick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+.q-lab { font-size: 13px; font-weight: 900; letter-spacing: 2px; }
+.dl-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.dl-row .btn.big { flex: 1; }
+
+/* ── 按钮 ── */
+.btn {
+  font-family: var(--sans); font-size: 14px; font-weight: 900; letter-spacing: 2px;
+  border: 3px solid var(--ink); background: var(--pink); color: #fff;
+  padding: 9px 18px; cursor: pointer; box-shadow: 4px 4px 0 var(--ink);
+}
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.big { background: var(--ink); color: var(--bubble); font-size: 16px; padding: 12px; }
+.btn.ghost { background: #fff; color: var(--ink); }
+.btn.warn { background: #fff; color: var(--pink); }
+.btn#addText { width: 100%; margin-bottom: 12px; background: var(--blue); }
+
+/* ── 文字层列表 ── */
+.layers { list-style: none; margin-bottom: 18px; }
+.layers li {
+  display: flex; align-items: center; gap: 8px;
+  border: 2px solid var(--ink); background: #fff;
+  padding: 7px 12px; margin-bottom: 6px; cursor: pointer; font-size: 13px;
+}
+.layers li.on { background: var(--bubble); font-weight: 700; }
+.layers li .l-txt { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layers li .l-vis { font-size: 11px; font-family: var(--mono); color: #8a7d55; }
+
+/* ── 样式面板 ── */
+.opt .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.lab { font-size: 13px; font-weight: 700; min-width: 42px; }
+.mono { font-family: var(--mono); font-size: 12px; }
+.opt input[type="text"] {
+  flex: 1; min-width: 140px; font-family: var(--sans); font-size: 14px;
+  border: 2px solid var(--ink); padding: 8px 10px; outline: none;
+}
+.opt input[type="range"] { accent-color: var(--pink); }
+.opt input[type="color"] { width: 42px; height: 30px; border: 2px solid var(--ink); padding: 1px; background: #fff; cursor: pointer; }
+.opt select { font-size: 13px; border: 2px solid var(--ink); padding: 6px; background: #fff; }
+.opt label { font-size: 12.5px; }
+
+/* ── 快捷梗句 ── */
+.punch { display: flex; flex-wrap: wrap; gap: 8px; }
+.punch button {
+  border: 2px solid var(--ink); background: #fff; cursor: pointer;
+  font-size: 13px; padding: 6px 12px;
+}
+.punch button:hover { background: var(--bubble); }
+
+/* ── 底部状态轨 ── */
+.rail {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--ink); color: var(--bubble);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 1px;
+  padding: 10px 5%; z-index: 50;
+}
+.st-dots { flex: 1; border-bottom: 2px dotted rgba(255,212,30,.4); height: 1px; }

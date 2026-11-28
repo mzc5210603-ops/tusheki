@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梗厂 · 表情包制造机</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="pop-head">
+  <div class="burst"><span>梗</span></div>
+  <div class="title-blk">
+    <h1>梗厂</h1>
+    <p>MEME&nbsp;FACTORY&nbsp;No.29&nbsp;&nbsp;·&nbsp;&nbsp;加字 · 拖拽 · 描边&nbsp;·&nbsp;本地出图</p>
+  </div>
+  <div class="badge">
+    <b id="hdCount">0</b><i>层文字</i>
+  </div>
+</header>
+
+<main class="factory">
+
+  <section class="stage-card">
+    <div class="dropzone" id="mzDrop">点选或拖入图片 —— 也可以用下面的底版</div>
+    <input type="file" id="mzFile" accept="image/*" hidden>
+    <div class="sheet-wrap">
+      <canvas id="mzCanvas" width="800" height="600"></canvas>
+      <span class="drag-hint" id="dragHint" hidden>松手放下</span>
+    </div>
+    <div class="quick">
+      <span class="q-lab">底版</span>
+      <button class="btn ghost" data-bg="none">原图</button>
+      <button class="btn ghost" data-bg="white">白板 800×600</button>
+      <button class="btn ghost" data-bg="four">四格</button>
+      <button class="btn ghost" data-bg="grad">渐变</button>
+    </div>
+    <div class="dl-row">
+      <button class="btn big" id="exportBtn">导出表情包 PNG</button>
+      <button class="btn ghost" id="rotBtn">旋转 90°</button>
+      <button class="btn ghost" id="flipBtn">左右翻转</button>
+    </div>
+  </section>
+
+  <section class="side-card">
+    <h2>文字层</h2>
+    <button class="btn" id="addText">＋ 加一层字</button>
+    <ul class="layers" id="layerList"></ul>
+
+    <h2>当前层样式</h2>
+    <div class="opt" id="styleOpt">
+      <div class="row"><span class="lab">文字</span><input type="text" id="txText" placeholder="敲字，如 我不管"></div>
+      <div class="row"><span class="lab">字号</span><input type="range" id="txSize" min="20" max="120" value="56" style="flex:1">
+        <b id="txSizeV" class="mono">56</b></div>
+      <div class="row"><span class="lab">描边</span><input type="range" id="txStroke" min="0" max="16" value="8" style="flex:1">
+        <b id="txStrokeV" class="mono">8</b></div>
+      <div class="row"><span class="lab">填色</span><input type="color" id="txFill" value="#ffffff">
+        <span class="lab" style="min-width:auto">边色</span><input type="color" id="txOutline" value="#000000"></div>
+      <div class="row"><span class="lab">字体</span>
+        <select id="txFont">
+          <option value="900 {s}px 'Arial Black','Microsoft YaHei',sans-serif">黑粗 Impact</option>
+          <option value="bold {s}px 'SimHei','Microsoft YaHei',sans-serif">方正黑体</option>
+          <option value="900 {s}px 'Impact','Arial Black',sans-serif">经典 Impact</option>
+          <option value="bold {s}px 'KaiTi','STKaiti',serif">手写楷体</option>
+        </select>
+        <label><input type="checkbox" id="txUpper" checked> 全大写(英)</label></div>
+      <div class="row"><span class="lab">操作</span>
+        <button class="btn ghost" id="txCenterX">水平居中</button>
+        <button class="btn ghost" id="txTop">贴顶</button>
+        <button class="btn ghost" id="txBottom">贴底</button>
+        <button class="btn warn" id="txDel">删此层</button></div>
+    </div>
+
+    <h2>快捷梗句</h2>
+    <div class="punch" id="punchList"></div>
+  </section>
+
+</main>
+
+<footer class="rail">
+  <span id="stMsg">拖张图进来，加两行字，导出就是表情包</span>
+  <span class="st-dots"></span>
+  <span id="stSize">800 × 600</span>
+</footer>
+
+<div id="errSink" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
